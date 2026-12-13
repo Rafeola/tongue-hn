@@ -1,5 +1,6 @@
 import axios from 'axios';
 import get from 'lodash/get';
+import { getDomain } from '../utils/getDomain.js';
 
 const BASE_URL = 'https://hacker-news.firebaseio.com/v0';
 
@@ -13,19 +14,40 @@ export const httpClient = axios.create({
 export function mapItem(raw) {
   if (!raw) return null;
   const id = get(raw, 'id');
+  const hnUrl = `https://news.ycombinator.com/item?id=${id}`;
+  // Alcune news (es. "Ask HN") non hanno url: usiamo la pagina HN
+  const url = get(raw, 'url', hnUrl);
   return {
     id,
     title: get(raw, 'title', 'Titolo non disponibile'),
-    // Alcune news (es. "Ask HN") non hanno url: usiamo la pagina HN
-    url: get(raw, 'url', `https://news.ycombinator.com/item?id=${id}`),
+    url,
+    hnUrl, // pagina della discussione su Hacker News
+    domain: getDomain(url),
     time: get(raw, 'time', 0), // secondi Unix
+    author: get(raw, 'by', 'anonimo'),
+    score: get(raw, 'score', 0),
+    comments: get(raw, 'descendants', 0),
   };
 }
 
-// 1° chiamata: lista dei ~500 ID più recenti
-export async function getNewStoryIds(client = httpClient) {
-  const { data } = await client.get('/newstories.json');
+// Le liste di Hacker News che l'app sa mostrare ("new" è quella richiesta dalla traccia)
+export const FEEDS = {
+  new: 'newstories',
+  top: 'topstories',
+  best: 'beststories',
+};
+
+// 1° chiamata: lista degli ID (circa 500) per il feed scelto
+export async function getStoryIds(feed = 'new', client = httpClient) {
+  const endpoint = FEEDS[feed];
+  if (!endpoint) throw new Error(`Feed sconosciuto: ${feed}`);
+  const { data } = await client.get(`/${endpoint}.json`);
   return Array.isArray(data) ? data : [];
+}
+
+// Scorciatoia per le ultime news (newstories)
+export function getNewStoryIds(client = httpClient) {
+  return getStoryIds('new', client);
 }
 
 // 2° chiamata: dettaglio di una singola news
