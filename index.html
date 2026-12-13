@@ -1,13 +1,27 @@
 <!doctype html>
-<html lang="en">
+<html lang="it">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>tongue-hn</title>
+    <title>Tongue | Tech News</title>
+    <link rel="stylesheet" href="/src/css/style.css" />
   </head>
   <body>
-    <div id="app"></div>
+    <header class="header">
+      <h1 class="header__logo">Tongue</h1>
+      <p class="header__tagline">Pillole di attualità tech</p>
+    </header>
+
+    <main class="container">
+      <p id="status" class="status" role="status"></p>
+      <ul id="news-list" class="news-list"></ul>
+      <button id="load-more" class="btn" type="button">Load more</button>
+    </main>
+
+    <footer class="footer">
+      <p>Dati da Hacker News API</p>
+    </footer>
+
     <script type="module" src="/src/js/main.js"></script>
   </body>
 </html>
