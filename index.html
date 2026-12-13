@@ -3,24 +3,78 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Tongue · Tech News: le ultime notizie tech da Hacker News, in pillole." />
+    <meta name="theme-color" content="#e8335d" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Tongue | Tech News</title>
   </head>
   <body>
-    <header class="header">
-      <h1 class="header__logo">Tongue</h1>
-      <p class="header__tagline">Pillole di attualità tech</p>
+    <a class="skip-link" href="#news-list">Vai alle notizie</a>
+
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a class="brand" href="/" aria-label="Tongue, torna all'inizio">
+          <img class="brand__logo" src="/favicon.svg" alt="" width="36" height="36" />
+          <span class="brand__name">Tongue<span class="brand__dot">.</span></span>
+          <span class="brand__badge">tech news</span>
+        </a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Attiva tema scuro" aria-pressed="false">
+          <span class="icon-btn__sun" aria-hidden="true">☀️</span>
+          <span class="icon-btn__moon" aria-hidden="true">🌙</span>
+        </button>
+      </div>
     </header>
 
+    <section class="hero">
+      <p class="hero__kicker"><span class="live-dot" aria-hidden="true"></span> In diretta da Hacker News</p>
+      <h1 class="hero__title">Pillole di attualità <span class="hero__highlight">tech</span></h1>
+      <p class="hero__text">Le ultime notizie dal mondo della tecnologia, appena pubblicate. Veloci da leggere, a portata di pollice.</p>
+    </section>
+
     <main class="container">
-      <p id="status" class="status" role="status"></p>
-      <ul id="news-list" class="news-list"></ul>
+      <nav class="toolbar" aria-label="Filtra le notizie">
+        <div class="chips" role="group" aria-label="Scegli cosa leggere">
+          <button class="chip" type="button" data-tab="new" aria-pressed="true">🆕 Ultime</button>
+          <button class="chip" type="button" data-tab="top" aria-pressed="false">🔥 Di tendenza</button>
+          <button class="chip" type="button" data-tab="best" aria-pressed="false">⭐ Più votate</button>
+          <button class="chip" type="button" data-tab="favorites" aria-pressed="false">🔖 Salvate <span id="fav-count" class="chip__count">0</span></button>
+        </div>
+        <label class="search">
+          <span class="visually-hidden">Cerca tra le notizie caricate</span>
+          <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="search" class="search__input" type="search" placeholder="Cerca per titolo, sito o autore…" autocomplete="off" />
+        </label>
+      </nav>
+
+      <div class="list-header">
+        <h2 id="list-title" class="list-header__title">Ultime notizie</h2>
+        <span id="count" class="list-header__count"></span>
+      </div>
+
+      <p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
+
+      <div id="error" class="error-box" role="alert" hidden>
+        <p id="error-text"></p>
+        <button id="retry" class="btn btn--ghost" type="button">Riprova</button>
+      </div>
+
+      <ul id="news-list" class="news-list" aria-busy="false"></ul>
+      <p id="empty" class="empty" hidden></p>
       <button id="load-more" class="btn" type="button">Load more</button>
     </main>
 
     <footer class="footer">
-      <p>Dati da Hacker News API</p>
+      <p><strong>Tongue</strong> · informazione rapida, chiara e pratica</p>
+      <p>Dati da <a href="https://github.com/HackerNews/API" target="_blank" rel="noopener noreferrer">Hacker News API</a></p>
     </footer>
 
+    <script>
+      // Applica subito il tema salvato per evitare il "flash" bianco al caricamento
+      try {
+        const dark = localStorage.getItem('tongue-theme') === 'dark';
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch (e) {}
+    </script>
     <script type="module" src="/src/js/main.js"></script>
   </body>
 </html>
