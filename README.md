@@ -4,7 +4,16 @@
 
 ### 🔗 [Prova l'app online → tongue-hn.netlify.app](https://tongue-hn.netlify.app)
 
-![Screenshot dell'app](src/img/screenshot.png)
+<table>
+  <tr>
+    <td width="70%"><img src="src/img/screenshot.png" alt="Tongue Tech News su desktop, tema chiaro" /></td>
+    <td width="30%"><img src="src/img/screenshot-mobile-dark.png" alt="Tongue Tech News su smartphone, tema scuro" /></td>
+  </tr>
+  <tr>
+    <td align="center"><em>Desktop · tema chiaro</em></td>
+    <td align="center"><em>Smartphone · tema scuro</em></td>
+  </tr>
+</table>
 
 ## Il progetto
 
